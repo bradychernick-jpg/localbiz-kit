@@ -1,0 +1,34 @@
+name: Publish to npm
+
+# Run by hand from the Actions tab: Actions > Publish to npm > Run workflow.
+# Needs a repository secret named NPM_TOKEN (an npm access token that can publish).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets npm show where this package was built (provenance)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check this version isn't already on npm
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "::error::$NAME@$VERSION is already on npm. Raise the version in package.json first."
+            exit 1
+          fi
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
