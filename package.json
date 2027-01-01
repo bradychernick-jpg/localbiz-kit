@@ -1,0 +1,68 @@
+{
+  "name": "localbiz-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency toolkit for small business websites: LocalBusiness structured data, opening hours with a real \"open now\" check, SEO meta tags, sitemaps, an accessible contact form and a one-page site builder.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./browser": {
+      "types": "./types/browser.d.ts",
+      "default": "./src/browser/index.js"
+    },
+    "./site": {
+      "types": "./types/site.d.ts",
+      "default": "./src/site.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "localbiz": "bin/localbiz.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "types",
+    "examples"
+  ],
+  "sideEffects": [
+    "./src/browser/auto.js"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "example": "node bin/localbiz.js build examples/business.json --out example-site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "local-business",
+    "small-business",
+    "schema.org",
+    "json-ld",
+    "structured-data",
+    "seo",
+    "opening-hours",
+    "contact-form",
+    "sitemap",
+    "static-site",
+    "accessibility"
+  ],
+  "author": "Brady Chernick",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bradychernick-jpg/localbiz-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bradychernick-jpg/localbiz-kit/issues"
+  },
+  "homepage": "https://github.com/bradychernick-jpg/localbiz-kit#readme",
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

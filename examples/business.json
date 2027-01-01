@@ -1,0 +1,45 @@
+{
+  "name": "Maple Street Bakery",
+  "type": "Bakery",
+  "tagline": "Fresh bread and custom cakes, baked daily",
+  "description": "A neighborhood bakery in Springfield making sourdough, pastries and custom celebration cakes from scratch every morning.",
+  "about": "We opened in 2019 with one oven and a sourdough starter named Gus.\n\nToday we bake for the neighborhood six days a week, and we still shape every loaf by hand.",
+  "url": "https://maplestreetbakery.example.com/",
+  "phone": "(555) 010-0199",
+  "email": "hello@maplestreetbakery.example.com",
+  "address": {
+    "street": "123 Maple St",
+    "city": "Springfield",
+    "region": "IL",
+    "postalCode": "62701",
+    "country": "US"
+  },
+  "geo": { "lat": 39.7817, "lng": -89.6501 },
+  "timeZone": "America/Chicago",
+  "hours": {
+    "tue-fri": "7:00-17:00",
+    "sat": "8:00-14:00",
+    "sun": "8:00-12:00",
+    "mon": "closed"
+  },
+  "specialHours": [
+    { "date": "2027-12-25", "hours": "closed", "label": "Christmas Day" }
+  ],
+  "services": [
+    { "name": "Sourdough and bread", "description": "Country loaves, baguettes and rye, baked every morning." },
+    { "name": "Custom cakes", "description": "Birthday, wedding and celebration cakes. Order 5 days ahead.", "price": "From $45" },
+    { "name": "Catering trays", "description": "Pastry and sandwich trays for offices and events." }
+  ],
+  "priceRange": "$$",
+  "logo": "/images/logo.png",
+  "image": "/images/storefront.jpg",
+  "social": {
+    "facebook": "https://www.facebook.com/example",
+    "instagram": "https://www.instagram.com/example"
+  },
+  "theme": { "primary": "#7a3e1d", "accent": "#f4c76b" },
+  "contactForm": {
+    "provider": "formspree",
+    "action": "https://formspree.io/f/your-form-id"
+  }
+}

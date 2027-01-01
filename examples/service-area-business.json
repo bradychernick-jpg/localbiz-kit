@@ -1,0 +1,14 @@
+{
+  "name": "Bright Pipe Plumbing",
+  "type": "Plumber",
+  "tagline": "24/7 emergency plumbing",
+  "description": "Licensed plumbers for repairs, water heaters and drain cleaning across the Springfield area. We come to you.",
+  "url": "https://brightpipe.example.com/",
+  "phone": "(555) 010-0142",
+  "areaServed": ["Springfield", "Chatham", "Rochester", "Sherman"],
+  "timeZone": "America/Chicago",
+  "hours": { "daily": "24h" },
+  "services": ["Leak repair", "Water heater installation", "Drain cleaning", "Sump pumps"],
+  "theme": { "primary": "#0b4f6c", "accent": "#20bf55" },
+  "contactForm": { "provider": "netlify", "formName": "contact" }
+}
