@@ -29,6 +29,19 @@ jobs:
             echo "::error::$NAME@$VERSION is already on npm. Raise the version in package.json first."
             exit 1
           fi
+      - name: Check the npm token works
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::The NPM_TOKEN secret is missing or empty. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          if ! WHO=$(npm whoami 2>/dev/null); then
+            echo "::error::npm rejected the NPM_TOKEN secret. Make a new Granular Access Token on npmjs.com with Read and write on All packages, and save it as NPM_TOKEN again."
+            exit 1
+          fi
+          echo "Publishing as npm user: $WHO"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
